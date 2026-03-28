@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Train Live - Départs en temps réel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="widget-wrapper">
+      <!-- Header avec titre -->
+      <div class="widget-header">
+        <div class="header-content">
+          <h1 class="widget-title">Prochains départs</h1>
+          <p class="widget-subtitle">Gare Bordeaux Saint-Jean</p>
+        </div>
+        <button class="refresh-btn" id="refreshBtn" aria-label="Actualiser">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4 10a6 6 0 1 0 12 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 6l2 4h-4" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Main Card -->
+      <div class="train-card" id="trainCard">
+        <!-- Loading skeleton -->
+        <div class="skeleton-loader" id="skeletonLoader">
+          <div class="skeleton-bar skeleton-bar-large"></div>
+          <div class="skeleton-bar skeleton-bar-medium"></div>
+          <div class="skeleton-bar skeleton-bar-small"></div>
+        </div>
+
+        <!-- Content (caché au démarrage) -->
+        <div class="card-content" id="cardContent" style="display: none;">
+          <!-- Direction & Badge -->
+          <div class="card-header">
+            <div class="direction-section">
+              <div class="direction-icon">🚆</div>
+              <div class="direction-text">
+                <p class="direction-label">Direction</p>
+                <h2 class="direction-name" id="direction">--</h2>
+              </div>
+            </div>
+            <div class="status-badge" id="statusBadge">
+              <span class="badge-icon">✓</span>
+              <span class="badge-text">DIRECT</span>
+            </div>
+          </div>
+
+          <!-- Main Time Display -->
+          <div class="time-section">
+            <div class="departure-info">
+              <span class="time-label">Départ</span>
+              <div class="time-display">
+                <span class="time-main" id="time">--:--</span>
+                <span class="time-countdown" id="countdown">-- min</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Platform & Delay -->
+          <div class="details-section">
+            <div class="detail-item">
+              <span class="detail-icon">📍</span>
+              <div class="detail-content">
+                <span class="detail-label">Voie</span>
+                <span class="detail-value" id="platform">--</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon" id="delayIcon">✓</span>
+              <div class="detail-content">
+                <span class="detail-label">Statut</span>
+                <span class="detail-value" id="delay">À l'heure</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Next Train -->
+          <div class="next-train-section">
+            <div class="next-train-header">
+              <span class="next-train-label">Prochain départ</span>
+              <span class="next-train-icon">→</span>
+            </div>
+            <div class="next-train-time" id="next">--:--</div>
+          </div>
+
+          <!-- Direction Toggle -->
+          <button class="direction-toggle-btn" id="toggleBtn" aria-label="Inverser la direction">
+            <span class="toggle-icon">🔁</span>
+            <span class="toggle-text">Inverser direction</span>
+          </button>
+        </div>
+
+        <!-- Error State -->
+        <div class="error-state" id="errorState" style="display: none;">
+          <div class="error-icon">⚠️</div>
+          <p class="error-title">Impossible de charger les données</p>
+          <p class="error-message">Vérifiez votre connexion et réessayez</p>
+          <button class="retry-btn" id="retryBtn">Réessayer</button>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="widget-footer">
+        <p class="update-info" id="updateInfo">Actualisation automatique</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
